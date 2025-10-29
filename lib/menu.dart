@@ -7,7 +7,6 @@ class MyHomePage extends StatelessWidget {
   final String npm = "2406495533";
   final String kelas = "E";
 
-  // 🔽 GANTI: items versi “Products” + warna khusus masing-masing
   final List<ProductAction> items = [
     ProductAction("All Products", Icons.inventory_2, const Color(0xFF2563EB)), 
     ProductAction("My Products", Icons.person,     const Color(0xFF16A34A)),   
