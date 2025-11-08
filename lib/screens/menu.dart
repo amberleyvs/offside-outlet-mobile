@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:offside_outlet/widgets/left_drawer.dart';
+import 'package:offside_outlet/widgets/product_card.dart';
+import 'package:offside_outlet/screens/product_form.dart';
 
 class MyHomePage extends StatelessWidget {
   MyHomePage({super.key, required ColorScheme colorScheme}); 
@@ -13,10 +16,21 @@ class MyHomePage extends StatelessWidget {
     ProductAction("Create Product", Icons.add,     const Color(0xFFDC2626)),   
   ];
 
-  void _snack(BuildContext ctx, String msg) {
-    ScaffoldMessenger.of(ctx)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(msg)));
+  void _handleProductAction(BuildContext context, String actionName) {
+    if (actionName == "Create Product") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const ProductFormPage(),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text("You pressed the $actionName button")),
+        );
+    }
   }
 
   @override
@@ -30,6 +44,7 @@ class MyHomePage extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
+      drawer: const LeftDrawer(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -38,7 +53,7 @@ class MyHomePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                InfoCard(title: "Nama",  content: nama),
+                InfoCard(title: "Name",  content: nama),
                 InfoCard(title: "NPM",   content: npm),
                 InfoCard(title: "Class", content: kelas),
               ],
@@ -52,7 +67,7 @@ class MyHomePage extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.only(top: 16.0),
                     child: Text(
-                      'Pilih aksi produk:',
+                      'Choose product action:',
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.0),
                     ),
                   ),
@@ -67,10 +82,7 @@ class MyHomePage extends StatelessWidget {
                     children: items.map((p) {
                       return ProductCard(
                         action: p,
-                        onTap: () => _snack(
-                          context,
-                          'Kamu telah menekan tombol ${p.name}',
-                        ),
+                        onTap: () => _handleProductAction(context, p.name),
                       );
                     }).toList(),
                   ),
@@ -102,56 +114,6 @@ class InfoCard extends StatelessWidget {
             const SizedBox(height: 8.0),
             Text(content),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class ProductAction {
-  final String name;
-  final IconData icon;
-  final Color color;
-  ProductAction(this.name, this.icon, this.color);
-}
-
-/// card action with color
-class ProductCard extends StatelessWidget {
-  final ProductAction action;
-  final VoidCallback onTap;
-  const ProductCard({super.key, required this.action, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
-
-    return Card(
-      color: action.color, 
-      elevation: 1,
-      shape: shape,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(action.icon, color: Colors.white),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  action.name,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

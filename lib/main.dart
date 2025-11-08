@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:offside_outlet/menu.dart' as menu;
+import 'package:offside_outlet/screens/menu.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
     ),
-      home: menu.MyHomePage(colorScheme: Theme.of(context).colorScheme),
+      home: MyHomePage(colorScheme: Theme.of(context).colorScheme),
     );
   }
 }
