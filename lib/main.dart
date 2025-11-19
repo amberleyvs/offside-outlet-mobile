@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:offside_outlet/screens/menu.dart';
+import 'package:offside_outlet/screens/login.dart';
+import 'package:pbp_django_auth/pbp_django_auth.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,17 +12,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Offside Outlet',
-      theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color.fromRGBO(59, 130, 246, 1),
-        foregroundColor: Colors.white,
+    return Provider(
+      create: (_) => CookieRequest(),
+      child: MaterialApp(
+        title: 'Offside Outlet',
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
+              .copyWith(secondary: Colors.blueAccent[400]),
+          appBarTheme: AppBarTheme(
+            backgroundColor: Colors.blue.shade600,
+            foregroundColor: Colors.white,
+          ),
+        ),
+        home: const LoginPage(),
       ),
-    ),
-      home: MyHomePage(colorScheme: Theme.of(context).colorScheme),
     );
   }
 }

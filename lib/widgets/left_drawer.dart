@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:offside_outlet/screens/menu.dart';
 import 'package:offside_outlet/screens/product_form.dart';
+import 'package:offside_outlet/screens/product_entry_list.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
@@ -58,6 +59,18 @@ class LeftDrawer extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => const ProductFormPage(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.inventory_outlined),
+            title: const Text('See Product'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ProductEntryListPage(),
                 ),
               );
             },
